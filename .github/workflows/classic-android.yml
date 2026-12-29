@@ -1,0 +1,35 @@
+name: ClassicRuStudio Android
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      RUSTUDIO_NO_UPDATE_CHECK: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install Rust and Android dependencies
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustup target add aarch64-linux-android
+          sdkmanager 'platforms;android-35' 'build-tools;35.0.0' 'ndk;27.2.12479018'
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          sudo apt-get update
+          sudo apt-get install -y pkg-config clang libclang-dev libasound2-dev libudev-dev
+      - name: Build signed test APK
+        run: bash tools/android/build-apk.sh --arm64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ClassicRuStudio-arm64
+          path: target/android/*-arm64-v8a.apk
+          if-no-files-found: error
