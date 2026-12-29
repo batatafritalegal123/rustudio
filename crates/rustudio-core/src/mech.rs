@@ -506,7 +506,7 @@ pub const WRAP_PUFFINESS_MAX: f32 = 1.0; //... then float op with
 pub const WRAP_PUFFINESS_DEFAULT: f32 = 1.0; // FInt WrapPuffinessDefaultPercent = 100 / 100
 pub const COREMESH_V2_SIZE_BYTES: usize = 4; // COREMESH v2: u32 compressed size first; a chunk under 4 bytes is "too small"
 pub const DRACO_ATTRIBUTES: usize = 5; // Draco attributes Studio requires by unique id 0..4
-pub const DEFAULT_RIG_R15: bool = true; // default character rig when nothing else says (StarterPlayer default)
+pub const DEFAULT_RIG_R15: bool = false; // Classic fork default
 pub const JUMP_POWER: f32 = 50.0; // Humanoid.JumpPower default (used when UseJumpPower)
 #[allow(dead_code)] // used by library.luau __rs_seat (same number)
 pub const SEAT_WELD_MIN_ROOT_HEIGHT: f32 = 0.05; // R6 SeatWeld C1.Y = -(max(root.Size.Y, 0.05) × 0.5 + 0.5); R15 from the rig attachments (library.luau __rs_seat)
@@ -759,20 +759,20 @@ pub const TERRAIN_FALLBACK_ALBEDO: &[(u8, [u8; 3])] = &[
 pub const PERF_PLACE: &str = "/tmp/rustudio-place-a/place-a-latest.rbxl"; // main test place: the latest Place A build saved from offline Studio (opened read-only)
 pub const PERF_PLACE_FALLBACK: &str = "/home/user/games/place-b/og.rbxl"; // secondary test place (opened read-only)
 pub const PERF_MIN_FPS: f32 = 60.0; // perf check target in Play (person's request)
-pub const SNAP_ON_BY_DEFAULT: bool = false; // Studio opens with move and rotate snapping unticked
+pub const SNAP_ON_BY_DEFAULT: bool = true; // Classic fork default
 /// Model tab Collisions / Join Surfaces as a fresh Studio has them (the
 /// offline Studio: toggleCollisionCheckAction and toggleJointCreationAction
 /// unticked; a drag onto the baseplate made no Weld until Join was ticked).
-pub const COLLISIONS_ON_BY_DEFAULT: bool = false;
-pub const JOIN_SURFACES_ON_BY_DEFAULT: bool = false;
+pub const COLLISIONS_ON_BY_DEFAULT: bool = true; // Classic fork default
+pub const JOIN_SURFACES_ON_BY_DEFAULT: bool = true; // Classic fork default
 /// Dragger settings menu (DraggerService.DraggerMovementMode /
 /// PartSnapEnabled / UseBoundingBoxes, StudioService.AlignDraggedObjects):
 /// Geometric, Snap to Parts ticked, Use Bounding Boxes unticked, Align
 /// Dragged Objects ticked, as a person's Studio shows them
 /// (checks/dragger-modes/user-*.png).
-pub const PHYSICAL_DRAG_BY_DEFAULT: bool = false;
-pub const PART_SNAP_ON_BY_DEFAULT: bool = true;
-pub const USE_BOUNDING_BOXES_BY_DEFAULT: bool = false;
+pub const PHYSICAL_DRAG_BY_DEFAULT: bool = true; // Classic fork default
+pub const PART_SNAP_ON_BY_DEFAULT: bool = false; // Classic fork default
+pub const USE_BOUNDING_BOXES_BY_DEFAULT: bool = true; // Classic fork default
 pub const ALIGN_DRAGGED_BY_DEFAULT: bool = true;
 /// Studio.DraggerSoftSnapMarginFactor (GlobalSettings_13.xml default 1):
 /// Snap to Parts snaps within 0.02 · sin(FieldOfView) · depth · this.
