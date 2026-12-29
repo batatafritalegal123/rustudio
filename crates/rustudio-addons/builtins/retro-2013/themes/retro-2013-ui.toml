@@ -39,3 +39,49 @@ item_spacing = [6.0, 4.0]
 button_padding = [6.0, 2.0]
 tab_bar_height = 24.0
 dock_separator_width = 2.0
+
+# ClassicRuStudio fork: 2014-inspired beveled desktop surfaces.
+[chrome]
+native_frame = false
+control_border = "#a5a9b0"
+window_border = "#929aa5"
+
+[chrome.surfaces.menu]
+colors = ["#fafafa", "#e5e8ed"]
+rim = "#ffffff"
+bottom = "#aab2bf"
+
+[chrome.surfaces.ribbon]
+colors = ["#fdfdfe", "#e4e8ef", "#d6dce5"]
+stops = [0.0, 0.55, 1.0]
+rim = "#ffffff"
+bottom = "#a3adbb"
+
+[chrome.surfaces.caption]
+colors = ["#f8f9fb", "#d6dce5"]
+border = "#aeb8c6"
+radius = 0
+
+[chrome.surfaces.field]
+colors = ["#ffffff"]
+border = "#a5a9b0"
+radius = 0
+
+[chrome.surfaces.control]
+colors = ["#ffffff", "#e0e4eb"]
+border = "#a5a9b0"
+radius = 1
+
+[chrome.surfaces.hover]
+colors = ["#eaf5ff", "#c9e2ff"]
+border = "#7ba7d8"
+radius = 1
+
+[chrome.surfaces.pressed]
+colors = ["#b7d4f3", "#dbeaff"]
+border = "#7198c4"
+radius = 1
+
+[chrome.surfaces.status]
+colors = ["#f4f5f7", "#d6dce5"]
+rim = "#ffffff"
